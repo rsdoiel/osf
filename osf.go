@@ -35,6 +35,7 @@ import (
 	"encoding/xml"
 	"io/ioutil"
 	"path"
+	"regexp"
 	"strings"
 )
 
@@ -143,6 +144,7 @@ type Style struct {
 	BuiltinIndex  string   `xml:"builtin_index,attr,omitempty" json:"builtin_index,omitempty" yaml:"builtin_index,omitempty"`
 	Label         string   `xml:"label,attr,omitempty" json:"label,omitempty" yaml:"label,omitempty"`
 	BaseStyleName string   `xml:"basestylename,attr,omitempty" json:"basestylename,omitempty" yaml:"basestylename,omitempty"`
+	BaseStyle     string   `xml:"basestyle,attr,omitempty" json:"basestyle,omitempty" yaml:"basestyle,omitempty"`
 	StyleEnter    string   `xml:"style_enter,attr,omitempty" json:"style_enter,omitempty" yaml:"style_enter,omitempty"`
 	Font          string   `xml:"font,attr,omitempty" json:"font,omitempty" yaml:"font,omitempty"`
 	Size          string   `xml:"size,attr,omitempty" json:"size,omitempty" yaml:"size,omitempty"`
@@ -331,6 +333,80 @@ func (text *Text) String() string {
 	return ""
 }
 
+/** Base returns the paragraph's base style name, whichever attribute holds it.
+ * OSF 2.0 and the older Fade In files write basestylename; Fade In 4 and
+ * later (document version="40") write basestyle.
+ *
+ * Returns:
+ *   string — the base style, e.g. "Scene Heading", or "" for a nil style
+ *
+ * Example:
+ *   (&Style{BaseStyle: "Action"}).Base() // "Action"
+ */
+func (style *Style) Base() string {
+	if style == nil {
+		return ""
+	}
+	if style.BaseStyleName != "" {
+		return style.BaseStyleName
+	}
+	return style.BaseStyle
+}
+
+// reSceneHeadingPrefix matches the scene heading openings Fountain
+// recognises without a forcing "." (fountain.io/syntax#scene-headings).
+var reSceneHeadingPrefix = regexp.MustCompile(`^(INT|EXT|EST|INT\.?/EXT|I/E)[. ]`)
+
+/** needsForcedHeading reports whether an upper-cased scene heading needs
+ * Fountain's forcing "." to be read back as a heading.
+ *
+ * Parameters:
+ *   heading (string) — the trimmed, upper-cased heading text
+ *
+ * Returns:
+ *   bool — false when empty, already forced, opening with INT, EXT, EST
+ *          or I/E, or one of the markers fountain treats as headings
+ *          (FADE IN:, THE END, LA FIN); true otherwise
+ *
+ * Example:
+ *   needsForcedHeading("ΕΞΩ. ΔΡΟΜΟΣ") // true
+ */
+func needsForcedHeading(heading string) bool {
+	switch heading {
+	case "", "FADE IN:", "THE END", "THE END.", "LA FIN", "LA FIN.":
+		return false
+	}
+	return !strings.HasPrefix(heading, ".") && !reSceneHeadingPrefix.MatchString(heading)
+}
+
+/** plainRuns joins a paragraph's runs without emphasis markup. Scene
+ * headings, characters and transitions take their look from the element,
+ * and a heading wrapped in "**" is no longer read as a heading.
+ *
+ * Parameters:
+ *   texts ([]*Text) — the paragraph's runs
+ *
+ * Returns:
+ *   string — the inner text of every run, all-caps runs upper-cased
+ *
+ * Example:
+ *   plainRuns([]*Text{{InnerText: "EXT. ROAD", Bold: BoldStyle}}) // "EXT. ROAD"
+ */
+func plainRuns(texts []*Text) string {
+	runs := []string{}
+	for _, text := range texts {
+		if text == nil {
+			continue
+		}
+		s := text.InnerText
+		if text.AllCaps == AllCapsStyle {
+			s = strings.ToUpper(s)
+		}
+		runs = append(runs, s)
+	}
+	return strings.Join(runs, "")
+}
+
 func (para *Para) String() string {
 	if para != nil {
 		// The runs of one paragraph make one line of text; the style
@@ -341,11 +417,21 @@ func (para *Para) String() string {
 		}
 		s := strings.Join(runs, "")
 		if para.Style != nil {
-			switch para.Style.BaseStyleName {
+			switch para.Style.Base() {
+			case SceneHeadingType, CharacterType, TransitionType:
+				s = plainRuns(para.Text)
+			}
+			switch para.Style.Base() {
 			case GeneralType:
 				//s = s + "\n"
 			case SceneHeadingType:
-				s = strings.ToUpper(s) + "\n"
+				s = strings.ToUpper(s)
+				// Fountain needs a forcing "." for a heading that does
+				// not open with INT, EXT, EST or I/E (e.g. "ΕΞΩ. ΔΡΟΜΟΣ").
+				if needsForcedHeading(strings.TrimSpace(s)) {
+					s = "." + strings.TrimSpace(s)
+				}
+				s = s + "\n"
 			case ActionType:
 				s = s + "\n"
 			case CharacterType:
