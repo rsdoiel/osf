@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>osf</title>
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="alternate" type="text/markdown" href="CHANGES.md">
+</head>
+<body>
+<a href="#main-content" class="visually-hidden">skip to main content</a>
+<nav>
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="LICENSE">LICENSE</a></li>
+    <li><a href="CHANGES.html">Changes</a></li>
+    <li><a href="INSTALL.html">INSTALL</a></li>
+    <li><a href="user_manual.html">User Manual</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="https://github.com/rsdoiel/osf">Code Repository</a></li>
+</ul>
+</nav>
+<section id="main-content">
+<h1 id="changes">Changes</h1>
+<p>Begun with v0.0.11; earlier releases are described by the
+<code>releaseNotes</code> of their tags in
+<code>codemeta.json</code>.</p>
+<h2 id="v0.0.11-2026-11-28">v0.0.11 — 2026-11-28</h2>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>The documentation website is published for the Markdown
+web</strong>, as opml, cmarkfind and cmarkbrowser are.
+<code>website.mak</code> lists the pages by name
+(<code>PAGE_ORDER</code>) and builds an HTML page beside each Markdown
+page with a
+<code>&lt;link rel="alternate" type="text/markdown"&gt;</code> to its
+Markdown, <code>index.md</code> (a copy of <code>README.md</code>, the
+page a BonBon browser asks for) and <code>/.well-known/toc.opml</code>,
+written by the new <code>toc.bash</code>; <code>.nojekyll</code> keeps
+GitHub Pages from hiding it. The manual pages and the install notes
+start with YAML front matter so each has a distinct title in the table
+of contents, and the help text of the three programs starts with the
+same YAML (it started with a pandoc <code>%</code> title block that a
+CommonMark reader shows as text); <code>-help</code> output changes
+accordingly. <code>links-to-html.lua</code> rewrites only links to the
+site’s own pages. Links inside the Markdown pages are <code>.md</code>
+links (<code>user_manual.md</code> linked to pages that do not exist,
+among them <code>txt2osf.html</code> for fadein2osf;
+<code>testdata.md</code> began with JSON front matter and linked to
+<code>fountain.io</code> as a relative path). <code>site_test.go</code>
+keeps it so.</li>
+<li>Go 1.27.4 is the minimum version (was 1.27.3): the release is built
+with 1.27.4, and <code>check-go-version</code> requires the minimum to
+be the highest Go the release is built with.</li>
+<li><strong>Fade In 4 and later files keep their paragraph
+types</strong> (pull request #2, Dimitris Apostolou). Fade In 4+ saves
+<code>document.xml</code> as <code>version="40"</code> and puts each
+paragraph’s type in <code>&lt;style basestyle="..."/&gt;</code>;
+<code>Style</code> only mapped <code>basestylename</code> (OSF 2.0 and
+the older Fade In files), so every paragraph of a current file came back
+unstyled and <code>osf2txt</code>, <code>fadein2osf</code> and
+scripttool’s <code>fadein2*</code> lost all element types.
+<code>Style</code> gains <code>BaseStyle</code> and a
+<code>Base()</code> method returning whichever attribute is set;
+<code>Para.String</code> uses it. A 94-page Fade In 5.0.15 script that
+read as 137 scene headings and 137 actions now reads back as 138 scene
+headings, 462 characters, 499 dialogue and 183 parentheticals, with no
+text lost.</li>
+<li><strong>Scene headings, characters and transitions are written
+without emphasis markup</strong>, so Fade In’s bold scene headings are
+no longer read as <code>**EXT. ROAD**</code> and lost as headings. A
+scene heading that does not open with INT, EXT, EST or I/E gets
+Fountain’s forcing <code>.</code> (for example
+<code>.ΕΞΩ. ΔΡΟΜΟΣ - ΜΕΡΑ</code>); <code>FADE IN:</code>,
+<code>THE END</code> and <code>LA FIN</code> are left alone. New
+<code>basestyle_test.go</code>.</li>
+<li><strong>The licence is the GNU Affero General Public License,
+version 3 or (at your option) any later version, throughout.</strong>
+<code>LICENSE</code> and <code>codemeta.json</code> already said so, but
+<code>osf.go</code>, <code>osf_test.go</code> and
+<code>fromfountain.go</code> still carried the BSD 2-Clause header. The
+headers now carry the AGPL notice.</li>
+</ul>
+</section>
+<footer>
+<p>osf. This page is also published as <a href="CHANGES.md">Markdown</a>.</p>
+</footer>
+</body>
+</html>

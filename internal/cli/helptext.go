@@ -7,9 +7,14 @@ package cli
  * Example:
  *   fmt.Println(osf.FmtHelp(cli.Osf2txtHelpText, "osf2txt", osf.Version, osf.ReleaseDate, osf.ReleaseHash))
  */
-const Osf2txtHelpText = `%{app_name}(1) user manual | version {version} {release_hash}
-% R. S. Doiel
-% {release_date}
+const Osf2txtHelpText = `---
+title: {app_name}
+section: 1
+header: user manual
+footer: version {version} {release_hash}
+date: {release_date}
+author: R. S. Doiel
+---
 
 # NAME
 
@@ -87,9 +92,14 @@ Or alternatively
  * Example:
  *   fmt.Println(osf.FmtHelp(cli.Txt2osfHelpText, "txt2osf", osf.Version, osf.ReleaseDate, osf.ReleaseHash))
  */
-const Txt2osfHelpText = `%{app_name}(1) user manual | version {version} {release_hash}
-% R. S. Doiel
-% {release_date}
+const Txt2osfHelpText = `---
+title: {app_name}
+section: 1
+header: user manual
+footer: version {version} {release_hash}
+date: {release_date}
+author: R. S. Doiel
+---
 
 # NAME
 
@@ -167,9 +177,14 @@ Or alternatively
  * Example:
  *   fmt.Println(osf.FmtHelp(cli.Fadein2osfHelpText, "fadein2osf", osf.Version, osf.ReleaseDate, osf.ReleaseHash))
  */
-const Fadein2osfHelpText = `%{app_name}(1) user manual | version {version} {release_hash}
-% R. S. Doiel
-% {release_date}
+const Fadein2osfHelpText = `---
+title: {app_name}
+section: 1
+header: user manual
+footer: version {version} {release_hash}
+date: {release_date}
+author: R. S. Doiel
+---
 
 # NAME
 

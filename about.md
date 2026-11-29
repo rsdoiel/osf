@@ -14,26 +14,26 @@ maintainer:
     id: https://orcid.org/0000-0003-0900-6903
 
 repository_code: https://github.com/rsdoiel/osf
-version: 0.0.10
+version: 0.0.11
 license_url: https://www.gnu.org/licenses/agpl-3.0.txt
 
 programming_language:
-  - Go >= 1.27.3
+  - Go >= 1.27.4
 
 keywords:
   - GitHub
   - text markup
   - screen play
 
-date_released: 2026-11-18
+date_released: 2026-11-28
 ---
 
 About this software
 ===================
 
-## osf 0.0.10
+## osf 0.0.11
 
-Modernization to the workspace standard. Go 1.27.3 is the minimum version. The three programs (fadein2osf, osf2txt, txt2osf) use the standard library flag package instead of github.com/caltechlibrary/cli, with -h, -l and -v beside the long spellings. Requires fountain v1.0.4. Fixed: txt2osf (FromFountain) wrote each paragraph's kind as a bookmark attribute, so Fade In could not tell a scene heading from action; it now writes <style basestylename="..."/> as Fade In's own files do, and no longer writes an empty paragraph for each Fountain blank line. Also fixed in txt2osf: Fountain forcing markers (!, @, ~, ., >) are no longer left in the text, title page values are trimmed, and inline emphasis (*italic*, **bold**, ***both***, _underline_) becomes formatted text runs instead of literal asterisks. osf2txt applies a paragraph's style once, not once per text run. Test coverage of the library rose from 28% to 97%. The 32-bit Raspberry Pi (armv7l) target is dropped. The release scripts follow the workspace standard (a release is built from a clean, pushed commit, and an interrupted draft release resumes).
+Fade In 4 and later files keep their paragraph types: Style reads the basestyle attribute as well as basestylename (pull request #2), so osf2txt, fadein2osf and scripttool's fadein2* no longer lose the element types of a current Fade In script. Scene headings, characters and transitions are written without emphasis markup, and a scene heading that does not open with INT, EXT, EST or I/E gets Fountain's forcing period. The three source files that still carried the BSD 2-Clause header now carry the AGPL notice. The documentation website is published for the Markdown web: index.md, /.well-known/toc.opml and a Markdown alternate link on each page; the help text of the three programs starts with YAML front matter. Go 1.27.4 is the minimum version.
 
 ## Authors
 
@@ -55,14 +55,14 @@ A library and command line programs for working with FadeIn and Open Screenplay 
 
 ## Programming languages
 
-- Go >= 1.27.3
+- Go >= 1.27.4
 
 
 
 
 ## Software Requirements
 
-- Go >= 1.27.3
+- Go >= 1.27.4
 - github.com/rsdoiel/fountain >= 1.0.4
 - gopkg.in/yaml.v3 >= 3.0.1
 

@@ -5,8 +5,8 @@ title: osf user manual
 user manual
 ===========
 
-- [Overview](index.html)
-- [osf2txt](osf2txt.html)
-- [txt2osf](txt2osf.html)
-- [fadein2txt](txt2osf.html)
+- [Overview](README.md)
+- [osf2txt](osf2txt.1.md)
+- [txt2osf](txt2osf.1.md)
+- [fadein2osf](fadein2osf.1.md)
 

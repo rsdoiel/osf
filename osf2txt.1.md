@@ -1,6 +1,11 @@
-%osf2txt(1) user manual | version 0.0.10 722e57f
-% R. S. Doiel
-% 2026-11-18
+---
+title: osf2txt
+section: 1
+header: user manual
+footer: version 0.0.11 2dddff5
+date: 2026-11-28
+author: R. S. Doiel
+---
 
 # NAME
 

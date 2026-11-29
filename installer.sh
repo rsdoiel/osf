@@ -1,11 +1,11 @@
 #!/bin/sh
-# generated with CMTools 0.0.10 722e57f
+# generated with CMTools 0.0.11 2dddff5
 
 #
 # Set the package name and version to install
 #
 PACKAGE="osf"
-VERSION="0.0.10"
+VERSION="0.0.11"
 GIT_GROUP="rsdoiel"
 RELEASE="https://github.com/$GIT_GROUP/$PACKAGE/releases/tag/v$VERSION"
 if [ "$PKG_VERSION" != "" ]; then

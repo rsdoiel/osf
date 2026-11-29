@@ -43,7 +43,7 @@ func TestStandardOptionsInEverySpelling(t *testing.T) {
 	for name := range programs {
 		for _, opt := range []string{"-h", "-help", "--help"} {
 			out, _, code := call(name, "", opt)
-			if code != 0 || !strings.Contains(out, name+"(1) user manual") || !strings.Contains(out, "# EXIT STATUS") {
+			if code != 0 || !strings.HasPrefix(out, "---\ntitle: "+name+"\nsection: 1\n") || !strings.Contains(out, "# EXIT STATUS") {
 				t.Errorf("%s %s: exit %d\n%.300s", name, opt, code, out)
 			}
 			for _, tok := range []string{"{app_name}", "{version}", "{release_date}", "{release_hash}"} {

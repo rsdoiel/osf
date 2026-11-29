@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+	<head>
+		<title>osf</title>
+		<dateModified>Wed, 18 Nov 2026 16:51:38 -0800</dateModified>
+	</head>
+	<body>
+		<outline text="Pages">
+			<outline text="osf" url="https://rsdoiel.github.io/osf/index.md"></outline>
+			<outline text="osf user manual" url="https://rsdoiel.github.io/osf/user_manual.md"></outline>
+			<outline text="osf2txt(1)" url="https://rsdoiel.github.io/osf/osf2txt.1.md"></outline>
+			<outline text="txt2osf(1)" url="https://rsdoiel.github.io/osf/txt2osf.1.md"></outline>
+			<outline text="fadein2osf(1)" url="https://rsdoiel.github.io/osf/fadein2osf.1.md"></outline>
+			<outline text="About the test data" url="https://rsdoiel.github.io/osf/testdata.md"></outline>
+			<outline text="Installation for development of osf" url="https://rsdoiel.github.io/osf/INSTALL.md"></outline>
+			<outline text="Installing an unsigned executable on macOS" url="https://rsdoiel.github.io/osf/INSTALL_NOTES_macOS.md"></outline>
+			<outline text="Installing an unsigned executable on Windows" url="https://rsdoiel.github.io/osf/INSTALL_NOTES_Windows.md"></outline>
+			<outline text="Changes" url="https://rsdoiel.github.io/osf/CHANGES.md"></outline>
+			<outline text="About osf" url="https://rsdoiel.github.io/osf/about.md"></outline>
+		</outline>
+	</body>
+</opml>

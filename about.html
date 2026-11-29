@@ -3,6 +3,7 @@
 <head>
     <title>osf</title>
     <link rel="stylesheet" href="/css/site.css">
+    <link rel="alternate" type="text/markdown" href="about.md">
 </head>
 <body>
 <a href="#main-content" class="visually-hidden">skip to main content</a>
@@ -10,6 +11,7 @@
 <ul>
     <li><a href="index.html">Home</a></li>
     <li><a href="LICENSE">LICENSE</a></li>
+    <li><a href="CHANGES.html">Changes</a></li>
     <li><a href="INSTALL.html">INSTALL</a></li>
     <li><a href="user_manual.html">User Manual</a></li>
     <li><a href="about.html">About</a></li>
@@ -18,26 +20,18 @@
 </nav>
 <section id="main-content">
 <h1 id="about-this-software">About this software</h1>
-<h2 id="osf-0.0.10">osf 0.0.10</h2>
-Modernization to the workspace standard. Go 1.27.3 is the minimum
-version. The three programs (fadein2osf, osf2txt, txt2osf) use the
-standard library flag package instead of github.com/caltechlibrary/cli,
-with -h, -l and -v beside the long spellings. Requires fountain v1.0.4.
-Fixed: txt2osf (FromFountain) wrote each paragraph’s kind as a bookmark
-attribute, so Fade In could not tell a scene heading from action; it now
-writes
-<style basestylename="..."/>
-<p>as Fade In’s own files do, and no longer writes an empty paragraph
-for each Fountain blank line. Also fixed in txt2osf: Fountain forcing
-markers (!, @, ~, ., &gt;) are no longer left in the text, title page
-values are trimmed, and inline emphasis (<em>italic</em>,
-<strong>bold</strong>, <strong><em>both</em></strong>,
-<em>underline</em>) becomes formatted text runs instead of literal
-asterisks. osf2txt applies a paragraph’s style once, not once per text
-run. Test coverage of the library rose from 28% to 97%. The 32-bit
-Raspberry Pi (armv7l) target is dropped. The release scripts follow the
-workspace standard (a release is built from a clean, pushed commit, and
-an interrupted draft release resumes).</p>
+<h2 id="osf-0.0.11">osf 0.0.11</h2>
+<p>Fade In 4 and later files keep their paragraph types: Style reads the
+basestyle attribute as well as basestylename (pull request #2), so
+osf2txt, fadein2osf and scripttool’s fadein2* no longer lose the element
+types of a current Fade In script. Scene headings, characters and
+transitions are written without emphasis markup, and a scene heading
+that does not open with INT, EXT, EST or I/E gets Fountain’s forcing
+period. The three source files that still carried the BSD 2-Clause
+header now carry the AGPL notice. The documentation website is published
+for the Markdown web: index.md, /.well-known/toc.opml and a Markdown
+alternate link on each page; the help text of the three programs starts
+with YAML front matter. Go 1.27.4 is the minimum version.</p>
 <h2 id="authors">Authors</h2>
 <ul>
 <li><a href="https://orcid.org/0000-0003-0900-6903">R. S. Doiel</a></li>
@@ -58,11 +52,11 @@ Tracker</a></li>
 </ul>
 <h2 id="programming-languages">Programming languages</h2>
 <ul>
-<li>Go &gt;= 1.27.3</li>
+<li>Go &gt;= 1.27.4</li>
 </ul>
 <h2 id="software-requirements">Software Requirements</h2>
 <ul>
-<li>Go &gt;= 1.27.3</li>
+<li>Go &gt;= 1.27.4</li>
 <li>github.com/rsdoiel/fountain &gt;= 1.0.4</li>
 <li>gopkg.in/yaml.v3 &gt;= 3.0.1</li>
 </ul>
@@ -74,7 +68,7 @@ Tracker</a></li>
 </ul>
 </section>
 <footer>
-<p>osf</p>
+<p>osf. This page is also published as <a href="about.md">Markdown</a>.</p>
 </footer>
 </body>
 </html>
