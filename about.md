@@ -63,7 +63,7 @@ A library and command line programs for working with FadeIn and Open Screenplay 
 ## Software Requirements
 
 - Go >= 1.27.4
-- github.com/rsdoiel/fountain >= 1.0.4
+- github.com/rsdoiel/fountain >= 1.0.5
 - gopkg.in/yaml.v3 >= 3.0.1
 
 
