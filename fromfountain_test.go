@@ -147,10 +147,10 @@ func TestFromFountainForcedMarkers(t *testing.T) {
 		"Dialogue|Yippee.",
 		"Singing|Happy birthday to you",
 		"Transition|FADE TO BLACK.",
-		"Transition|THE END",
+		"Action|THE END", // centered text, not a transition
 		"Scene Heading|INT. REAL - DAY",
-		// fountain calls an ellipsis line a scene heading; the dots are text
-		"Scene Heading|...and so on.",
+		// an ellipsis line is Action; the dots are text
+		"Action|...and so on.",
 	}
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Errorf("expected:\n%s\ngot:\n%s", strings.Join(want, "\n"), strings.Join(got, "\n"))

@@ -14,7 +14,7 @@
             <text>A low slung industrial building in an industrial center. The last car leaves the lot. Parking lot lights switch off.</text>
         </para>
         <para>
-            <style basestylename="Action"/>
+            <style basestylename="Transition"/>
             <text>CROSS FADE TO:</text>
         </para>
         <para>
@@ -38,7 +38,7 @@
             <text>What algorithm is this?</text>
         </para>
         <para>
-            <style basestylename="Action"/>
+            <style basestylename="Transition"/>
             <text>CUT TO:</text>
         </para>
         <para>

@@ -45,7 +45,7 @@ func baseStyleFor(typeName string) (string, bool) {
 		return "", false
 	case "Scene Heading":
 		return SceneHeadingType, true
-	case "Action":
+	case "Action", "Center":
 		return ActionType, true
 	case "Character":
 		return CharacterType, true
@@ -82,42 +82,6 @@ func paragraphText(typeName, content string) []*Text {
 		return plainText(content)
 	}
 	return StringToTextArray(content)
-}
-
-/** stripForcedMarker removes the Fountain forcing marker that fountain keeps
- * in an element's Content, so OSF carries only the text.
- *
- * Parameters:
- *   typeName (string) — the result of fountain.Element.TypeName()
- *   content (string) — the element's Content as fountain.Parse gave it
- *
- * Returns:
- *   string — content without its marker: a leading "!" on Action, "@" on
- *            Character, "~" on Lyric, "." on Scene Heading (not an
- *            ellipsis), and a leading ">" and trailing "<" on Transition
- *
- * Example:
- *   stripForcedMarker("Transition", "> THE END <") // "THE END"
- */
-func stripForcedMarker(typeName, content string) string {
-	switch typeName {
-	case "Action":
-		return strings.TrimPrefix(content, "!")
-	case "Character":
-		return strings.TrimPrefix(content, "@")
-	case "Lyric":
-		return strings.TrimPrefix(content, "~")
-	case "Scene Heading":
-		if strings.HasPrefix(content, ".") && !strings.HasPrefix(content, "..") {
-			return content[1:]
-		}
-	case "Transition":
-		if strings.HasPrefix(content, ">") {
-			content = strings.TrimSpace(strings.TrimPrefix(content, ">"))
-			content = strings.TrimSpace(strings.TrimSuffix(content, "<"))
-		}
-	}
-	return content
 }
 
 /** titleLines splits a title page value into its trimmed, non-empty lines.
@@ -228,7 +192,10 @@ func (document *OpenScreenplay) FromFountain(screenplay *fountain.Fountain) {
 			}
 			para := new(Para)
 			para.Style = &Style{BaseStyleName: style}
-			para.Text = paragraphText(elem.TypeName(), stripForcedMarker(elem.TypeName(), elem.Content))
+			if elem.Type == fountain.CenterAlignment {
+				para.Style.Align = "center"
+			}
+			para.Text = paragraphText(elem.TypeName(), elem.PlainContent())
 			document.Paragraphs.Para = append(document.Paragraphs.Para, para)
 		}
 	}

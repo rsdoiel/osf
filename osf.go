@@ -422,6 +422,13 @@ func (para *Para) String() string {
 				}
 				s = s + "\n"
 			case ActionType:
+				if strings.EqualFold(para.Style.Align, "center") {
+					lines := strings.Split(strings.TrimRight(s, "\n"), "\n")
+					for i, line := range lines {
+						lines[i] = "> " + line + " <"
+					}
+					s = strings.Join(lines, "\n")
+				}
 				s = s + "\n"
 			case CharacterType:
 				s = strings.ToUpper(s)

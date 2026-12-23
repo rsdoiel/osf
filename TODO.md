@@ -59,4 +59,6 @@ To match the workspace standard (knowledge and opml are the models; Go 1.27.3 ac
 - [ ] Open a generated .osf in Fade In by hand and record the result (needs a machine with Fade In).
 - [x] Forced markers (`!`, `@`, `~`, `.`, `>`/`<`) are stripped in FromFountain (2026-11-18).
 - [x] Title page values are trimmed; Info is one line, title-page text keeps one line per line (2026-11-18).
-- [ ] fountain bugs found through osf (recorded in fountain/TODO.md, 2026-11-18): transitions read as Action, `Int...`/`Ext...` action read as Scene Heading, `...` read as a forced heading. osf output for such scripts is wrong until fountain is fixed and osf requires that release.
+- [x] fountain bugs found through osf (recorded in fountain/TODO.md, 2026-11-18): transitions read as Action, `Int...`/`Ext...` action read as Scene Heading, `...` read as a forced heading. osf output for such scripts is wrong until fountain is fixed and osf requires that release.
+    - Fixed in fountain 2026-12-23. Centered text is written as Action with `align="center"`.
+- [ ] Release **fountain** 1.0.6 first, then require it in go.mod: this code uses `PlainContent` and does not build against 1.0.5.
