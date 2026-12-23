@@ -26,6 +26,9 @@ import (
 	"path"
 	"regexp"
 	"strings"
+
+	// My Packages
+	"github.com/rsdoiel/fountain"
 )
 
 const (
@@ -463,17 +466,56 @@ func (paragraphs *Paragraphs) String() string {
 	return ""
 }
 
+// titleKeys maps a title page paragraph's bookmark to its Fountain key.
+var titleKeys = map[string]string{
+	"title": "Title", "credit": "Credit", "credits": "Credit",
+	"author": "Author", "authors": "Author", "source": "Source",
+	"story by": "Story by", "draft": "Draft date", "drafts": "Draft date",
+	"copyright": "Copyright", "contact": "Contact", "notes": "Notes",
+}
+
+/** String (of TitlePage) returns the title page as a Fountain title page. Each paragraph's bookmark gives its key; paragraphs without a known bookmark, such as a bare "Written by", are written under Notes. Paragraphs sharing a key are joined. A nil or blank TitlePage returns "".
+ *
+ * Returns:
+ *   string — the "Key: value" lines followed by a blank line
+ *
+ * Example:
+ *   fmt.Print(doc.TitlePage.String()) // "Title: Big Fish\nAuthor: Jane Doe\n\n"
+ */
 func (tp *TitlePage) String() string {
-	if tp != nil {
-		src := []string{}
-		for _, para := range tp.Para {
-			s := para.String()
-			//FIXME: Applyformatting, FF, LF as needed
-			src = append(src, s)
-		}
-		return strings.Join(src, "")
+	if tp == nil {
+		return ""
 	}
-	return ""
+	var keys []string
+	values := map[string][]string{}
+	for _, para := range tp.Para {
+		runs := []string{}
+		for _, text := range para.Text {
+			runs = append(runs, text.String())
+		}
+		value := strings.TrimSpace(strings.Join(runs, ""))
+		if value == "" {
+			continue
+		}
+		key, ok := titleKeys[strings.ToLower(para.Bookmark)]
+		if !ok {
+			key = "Notes"
+		}
+		if _, seen := values[key]; !seen {
+			keys = append(keys, key)
+		}
+		values[key] = append(values[key], value)
+	}
+	if len(keys) == 0 {
+		return ""
+	}
+	var b strings.Builder
+	for _, key := range keys {
+		element := &fountain.Element{Type: fountain.TitlePageType, Name: key, Content: strings.Join(values[key], "\n")}
+		b.WriteString(element.String() + "\n")
+	}
+	b.WriteString("\n")
+	return b.String()
 }
 
 func (doc *OpenScreenplay) String() string {

@@ -58,13 +58,14 @@ func TestToString(t *testing.T) {
 	titlePage := new(TitlePage)
 	titlePage.Para = paragraphs.Para
 	result = titlePage.String()
-	if (expected) != result {
+	// A paragraph without a bookmark is written under Notes.
+	if "Notes: "+expected+"\n" != result {
 		t.Errorf("expected %q, got %q for %T", expected, result, titlePage)
 	}
 	doc := new(OpenScreenplay)
 	doc.TitlePage = titlePage
 	doc.Paragraphs = paragraphs
-	expected = fmt.Sprintf("%s%s", expected, expected)
+	expected = fmt.Sprintf("Notes: %s\n%s", expected, expected)
 	result = doc.String()
 	if expected != result {
 		t.Errorf("expected %q, got %q for %T", expected, result, doc)

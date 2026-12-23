@@ -170,6 +170,11 @@ func (document *OpenScreenplay) FromFountain(screenplay *fountain.Fountain) {
 				para.Bookmark = "Story By"
 				para.Text = StringToTextArray(block)
 				document.TitlePage.Para = append(document.TitlePage.Para, para)
+			case "notes":
+				para := new(Para)
+				para.Bookmark = "Notes"
+				para.Text = StringToTextArray(block)
+				document.TitlePage.Para = append(document.TitlePage.Para, para)
 			case "uuid":
 				document.Info.UUID = one
 			case "page_count":
