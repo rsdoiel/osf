@@ -27,6 +27,7 @@ author: R. S. Doiel
 # DESCRIPTION
 
 {app_name} reads an Open Screenplay Format (OSF) document and writes the screenplay as plain text.
+The text is Fountain markup. Each title page paragraph's bookmark gives its key, such as Title: or Author:, and paragraphs without a known bookmark are written under Notes:.
 
 # OPTIONS
 
@@ -112,6 +113,7 @@ author: R. S. Doiel
 # DESCRIPTION
 
 {app_name} reads a plain text screenplay in Fountain markup and writes an Open Screenplay Format (OSF) 2.0 document.
+Fountain's forcing markers are not part of the text, and centered text becomes a centered Action paragraph.
 
 # OPTIONS
 

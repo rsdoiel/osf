@@ -2,8 +2,8 @@
 title: fadein2osf
 section: 1
 header: user manual
-footer: version 0.0.11 2dddff5
-date: 2026-11-28
+footer: version 0.0.12 1906dc8
+date: 2026-12-23
 author: R. S. Doiel
 ---
 

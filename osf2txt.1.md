@@ -2,8 +2,8 @@
 title: osf2txt
 section: 1
 header: user manual
-footer: version 0.0.11 2dddff5
-date: 2026-11-28
+footer: version 0.0.12 1906dc8
+date: 2026-12-23
 author: R. S. Doiel
 ---
 
@@ -18,6 +18,7 @@ osf2txt [OPTIONS] [INPUT_FILENAME [OUTPUT_FILENAME]]
 # DESCRIPTION
 
 osf2txt reads an Open Screenplay Format (OSF) document and writes the screenplay as plain text.
+The text is Fountain markup. Each title page paragraph's bookmark gives its key, such as Title: or Author:, and paragraphs without a known bookmark are written under Notes:.
 
 # OPTIONS
 

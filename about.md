@@ -14,26 +14,26 @@ maintainer:
     id: https://orcid.org/0000-0003-0900-6903
 
 repository_code: https://github.com/rsdoiel/osf
-version: 0.0.11
+version: 0.0.12
 license_url: https://www.gnu.org/licenses/agpl-3.0.txt
 
 programming_language:
-  - Go >= 1.27.4
+  - Go >= 1.27.5
 
 keywords:
   - GitHub
   - text markup
   - screen play
 
-date_released: 2026-11-28
+date_released: 2026-12-23
 ---
 
 About this software
 ===================
 
-## osf 0.0.11
+## osf 0.0.12
 
-Fade In 4 and later files keep their paragraph types: Style reads the basestyle attribute as well as basestylename (pull request #2), so osf2txt, fadein2osf and scripttool's fadein2* no longer lose the element types of a current Fade In script. Scene headings, characters and transitions are written without emphasis markup, and a scene heading that does not open with INT, EXT, EST or I/E gets Fountain's forcing period. The three source files that still carried the BSD 2-Clause header now carry the AGPL notice. The documentation website is published for the Markdown web: index.md, /.well-known/toc.opml and a Markdown alternate link on each page; the help text of the three programs starts with YAML front matter. Go 1.27.4 is the minimum version.
+Conversion fixes between Fountain and Open Screenplay Format, some of which change what is written. The plain text form writes the title page with Fountain keys taken from each paragraph's bookmark, so it is not read back as action. FromFountain writes centered text as a centered Action paragraph, keeps Notes on the title page and removes forcing markers with fountain's rules. Requires fountain 1.0.6, which reads some scripts differently: transitions are now recognised. Go 1.27.5 is the minimum version.
 
 ## Authors
 
@@ -55,15 +55,15 @@ A library and command line programs for working with FadeIn and Open Screenplay 
 
 ## Programming languages
 
-- Go >= 1.27.4
+- Go >= 1.27.5
 
 
 
 
 ## Software Requirements
 
-- Go >= 1.27.4
-- github.com/rsdoiel/fountain >= 1.0.5
+- Go >= 1.27.5
+- github.com/rsdoiel/fountain >= 1.0.6
 - gopkg.in/yaml.v3 >= 3.0.1
 
 

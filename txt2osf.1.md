@@ -2,8 +2,8 @@
 title: txt2osf
 section: 1
 header: user manual
-footer: version 0.0.11 2dddff5
-date: 2026-11-28
+footer: version 0.0.12 1906dc8
+date: 2026-12-23
 author: R. S. Doiel
 ---
 
@@ -18,6 +18,7 @@ txt2osf [OPTIONS] [INPUT_FILENAME [OUTPUT_FILENAME]]
 # DESCRIPTION
 
 txt2osf reads a plain text screenplay in Fountain markup and writes an Open Screenplay Format (OSF) 2.0 document.
+Fountain's forcing markers are not part of the text, and centered text becomes a centered Action paragraph.
 
 # OPTIONS
 

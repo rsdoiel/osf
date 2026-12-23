@@ -6,6 +6,8 @@ _osf_ is a Go package and three small command line programs for working with Ope
 
 OSF keeps no number for an individual scene (numbering is a document setting, `scene_numbering`), so a Fountain scene number is not carried into OSF. A Fountain boneyard (`/* ... */`) becomes an ordinary paragraph, so it shows in Fade In.
 
+The plain text form writes the title page with Fountain keys taken from each paragraph's bookmark; other title page paragraphs go under `Notes:`. Centered text is a centered Action paragraph.
+
 ## The programs
 
 [osf2txt](osf2txt.1.md)
@@ -27,7 +29,7 @@ go get github.com/rsdoiel/osf
 
 ## Build and test
 
-You need Go 1.27.4 or later. Pandoc and GNU Make are only needed for the man pages and the website, and `cmt` (CMTools) only to regenerate `version.go`, `about.md` and `CITATION.cff` from `codemeta.json`.
+You need Go 1.27.5 or later. Pandoc and GNU Make are only needed for the man pages and the website, and `cmt` (CMTools) only to regenerate `version.go`, `about.md` and `CITATION.cff` from `codemeta.json`.
 
 ```shell
 make          # build the programs into bin/ and the man pages into man/

@@ -20,18 +20,15 @@
 </nav>
 <section id="main-content">
 <h1 id="about-this-software">About this software</h1>
-<h2 id="osf-0.0.11">osf 0.0.11</h2>
-<p>Fade In 4 and later files keep their paragraph types: Style reads the
-basestyle attribute as well as basestylename (pull request #2), so
-osf2txt, fadein2osf and scripttool’s fadein2* no longer lose the element
-types of a current Fade In script. Scene headings, characters and
-transitions are written without emphasis markup, and a scene heading
-that does not open with INT, EXT, EST or I/E gets Fountain’s forcing
-period. The three source files that still carried the BSD 2-Clause
-header now carry the AGPL notice. The documentation website is published
-for the Markdown web: index.md, /.well-known/toc.opml and a Markdown
-alternate link on each page; the help text of the three programs starts
-with YAML front matter. Go 1.27.4 is the minimum version.</p>
+<h2 id="osf-0.0.12">osf 0.0.12</h2>
+<p>Conversion fixes between Fountain and Open Screenplay Format, some of
+which change what is written. The plain text form writes the title page
+with Fountain keys taken from each paragraph’s bookmark, so it is not
+read back as action. FromFountain writes centered text as a centered
+Action paragraph, keeps Notes on the title page and removes forcing
+markers with fountain’s rules. Requires fountain 1.0.6, which reads some
+scripts differently: transitions are now recognised. Go 1.27.5 is the
+minimum version.</p>
 <h2 id="authors">Authors</h2>
 <ul>
 <li><a href="https://orcid.org/0000-0003-0900-6903">R. S. Doiel</a></li>
@@ -52,12 +49,12 @@ Tracker</a></li>
 </ul>
 <h2 id="programming-languages">Programming languages</h2>
 <ul>
-<li>Go &gt;= 1.27.4</li>
+<li>Go &gt;= 1.27.5</li>
 </ul>
 <h2 id="software-requirements">Software Requirements</h2>
 <ul>
-<li>Go &gt;= 1.27.4</li>
-<li>github.com/rsdoiel/fountain &gt;= 1.0.4</li>
+<li>Go &gt;= 1.27.5</li>
+<li>github.com/rsdoiel/fountain &gt;= 1.0.6</li>
 <li>gopkg.in/yaml.v3 &gt;= 3.0.1</li>
 </ul>
 <h2 id="software-suggestions">Software Suggestions</h2>

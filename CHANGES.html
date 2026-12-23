@@ -23,15 +23,38 @@
 <p>Begun with v0.0.11; earlier releases are described by the
 <code>releaseNotes</code> of their tags in
 <code>codemeta.json</code>.</p>
-<h2 id="v0.0.11-2026-11-28">v0.0.11 — 2026-11-28</h2>
+<h2 id="v0.0.12-2026-12-23">v0.0.12 — 2026-12-23</h2>
+<p>Several of these change what the programs write.</p>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>The title page is written as plain text with Fountain keys, taken
+from each paragraph’s bookmark. Paragraphs without a known bookmark,
+such as a bare <code>Written by</code>, go under <code>Notes:</code>. It
+was bare text, which reads back as action. <code>FromFountain</code>
+keeps <code>Notes:</code>.</li>
+<li><code>FromFountain</code> writes centered
+<code>&gt; text &lt;</code> as an <code>Action</code> paragraph aligned
+to the center, and the plain text form writes it back with its
+markers.</li>
+</ul>
 <h3 id="changed">Changed</h3>
+<ul>
+<li>Forcing markers are removed with fountain’s
+<code>PlainContent</code>.</li>
+<li>Requires fountain v1.0.6, which recognises transitions and reads the
+title page, scene headings and dialogue differently; see its change
+log.</li>
+<li>Go 1.27.5 is the minimum version (was 1.27.4).</li>
+</ul>
+<h2 id="v0.0.11-2026-11-28">v0.0.11 — 2026-11-28</h2>
+<h3 id="changed-1">Changed</h3>
 <ul>
 <li><strong>The documentation website is published for the Markdown
 web</strong>, as opml, cmarkfind and cmarkbrowser are.
 <code>website.mak</code> lists the pages by name
 (<code>PAGE_ORDER</code>) and builds an HTML page beside each Markdown
 page with a
-<code>&lt;link rel="alternate" type="text/markdown"&gt;</code> to its
+<code>&lt;link rel="alternate"   type="text/markdown"&gt;</code> to its
 Markdown, <code>index.md</code> (a copy of <code>README.md</code>, the
 page a BonBon browser asks for) and <code>/.well-known/toc.opml</code>,
 written by the new <code>toc.bash</code>; <code>.nojekyll</code> keeps

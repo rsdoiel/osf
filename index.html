@@ -35,6 +35,9 @@ href="https://github.com/rsdoiel/fountain">fountain</a> package.</p>
 setting, <code>scene_numbering</code>), so a Fountain scene number is
 not carried into OSF. A Fountain boneyard (<code>/* ... */</code>)
 becomes an ordinary paragraph, so it shows in Fade In.</p>
+<p>The plain text form writes the title page with Fountain keys taken
+from each paragraph’s bookmark; other title page paragraphs go under
+<code>Notes:</code>. Centered text is a centered Action paragraph.</p>
 <h2 id="the-programs">The programs</h2>
 <dl>
 <dt><a href="osf2txt.1.html">osf2txt</a></dt>
@@ -58,7 +61,7 @@ href="INSTALL.html">INSTALL.md</a>, which also covers installing from
 source. To use the package in a Go program:</p>
 <pre class="shell"><code>go get github.com/rsdoiel/osf</code></pre>
 <h2 id="build-and-test">Build and test</h2>
-<p>You need Go 1.27.4 or later. Pandoc and GNU Make are only needed for
+<p>You need Go 1.27.5 or later. Pandoc and GNU Make are only needed for
 the man pages and the website, and <code>cmt</code> (CMTools) only to
 regenerate <code>version.go</code>, <code>about.md</code> and
 <code>CITATION.cff</code> from <code>codemeta.json</code>.</p>

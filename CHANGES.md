@@ -2,6 +2,21 @@
 
 Begun with v0.0.11; earlier releases are described by the `releaseNotes` of their tags in `codemeta.json`.
 
+## v0.0.12 — 2026-12-23
+
+Several of these change what the programs write.
+
+### Fixed
+
+- The title page is written as plain text with Fountain keys, taken from each paragraph's bookmark. Paragraphs without a known bookmark, such as a bare `Written by`, go under `Notes:`. It was bare text, which reads back as action. `FromFountain` keeps `Notes:`.
+- `FromFountain` writes centered `> text <` as an `Action` paragraph aligned to the center, and the plain text form writes it back with its markers.
+
+### Changed
+
+- Forcing markers are removed with fountain's `PlainContent`.
+- Requires fountain v1.0.6, which recognises transitions and reads the title page, scene headings and dialogue differently; see its change log.
+- Go 1.27.5 is the minimum version (was 1.27.4).
+
 ## v0.0.11 — 2026-11-28
 
 ### Changed

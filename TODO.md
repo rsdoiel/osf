@@ -62,4 +62,4 @@ To match the workspace standard (knowledge and opml are the models; Go 1.27.3 ac
 - [x] fountain bugs found through osf (recorded in fountain/TODO.md, 2026-11-18): transitions read as Action, `Int...`/`Ext...` action read as Scene Heading, `...` read as a forced heading. osf output for such scripts is wrong until fountain is fixed and osf requires that release.
     - Fixed in fountain 2026-12-23. Centered text is written as Action with `align="center"`.
 - [x] The title page was written as bare text, which fountain 1.0.6 reads as action. It now has keys from each paragraph's bookmark, unmarked paragraphs go under `Notes:`, and `FromFountain` keeps `Notes:` (2026-12-23).
-- [ ] Release **fountain** 1.0.6 first, then require it in go.mod: this code uses `PlainContent` and does not build against 1.0.5.
+- [x] Require **fountain** 1.0.6 in go.mod (done 2026-12-23).
